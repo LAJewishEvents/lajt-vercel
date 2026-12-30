@@ -1,0 +1,11 @@
+/* Flyer catalog supplied by bootstrap.js from data/flyer_manifest.json. */
+;
+function lajtHolidayNormalize(value){return String(value??'').normalize('NFKD').replace(/[\u0300-\u036f\u0591-\u05c7]/g,'').toLowerCase().replace(/(?:ch|kh|h)[ae]n{1,2}[uo]k{1,2}a(?:h)?|חנוכה|חנכה/g,'hanukkah');}
+function lajtHolidayText(e){return [e.title,e.name,e.category,e.subcategory,e.tags,e.description,e.organization,e.org,e.metadata,e.meta,e.location,e.region,e.venue].map(v=>typeof v==='object'?JSON.stringify(v):String(v??'')).join(' ');}
+function lajtDisplayTitle(value){return String(value??'').replace(/^\s*(?:\[[^\]\r\n]{1,180}\]\s*)+/,'').trim() || String(value??'');}
+;
+function lajtGoogleBadge(p){return p?.google_verified===true ? '<span class="lajt-google-verified" title="Google account verified" aria-label="Google account verified"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="m7 12 3 3 7-7" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' : '';}
+let lajtOwnBadgeSeq=0;
+async function lajtRefreshOwnGoogleBadge(id){const seq=++lajtOwnBadgeSeq;try{if(!id)return;const c=await ensureSupabaseClient();const u=(await c.auth.getUser()).data?.user;if(u?.id!==id)return;const r=await c.rpc('lajt_my_google_verified');if(seq!==lajtOwnBadgeSeq||r.error||r.data!==true||currentProfile?.id!==id)return;const el=document.getElementById('profileNameTitle');if(el&&!el.querySelector('.lajt-google-verified'))el.insertAdjacentHTML('beforeend',lajtGoogleBadge({google_verified:true}));const pill=document.getElementById('profileStatePill');if(pill)pill.textContent='✓ Google account verified';}catch(e){console.warn('LAJT badge unavailable',e);}}
+;
+window.lajtReplaceAttendanceIfChanged=function(current,html){if(!current)return; if(current.__lajtAttendanceMarkup===html)return; const t=document.createElement('template');t.innerHTML=html.trim();const next=t.content.firstElementChild;if(!next)return; if(current.outerHTML===next.outerHTML){current.__lajtAttendanceMarkup=html;return;} next.__lajtAttendanceMarkup=html;current.replaceWith(next);};

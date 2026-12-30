@@ -1,0 +1,8 @@
+{
+  "name": "LA Jewish Tonight",
+  "short_name": "LAJT",
+  "display": "standalone",
+  "background_color": "#f8f2e8",
+  "theme_color": "#103252",
+  "start_url": "."
+}
