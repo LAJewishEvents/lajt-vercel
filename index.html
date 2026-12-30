@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en" data-lajt-version="4" data-lajt-revision="4.5">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https: http:; connect-src 'self' https://sigivdodtiewgscokdmk.supabase.co https://api.anthropic.com https://api.microlink.io https://api.allorigins.win https://r.jina.ai https://jsonlink.io https://www.hebcal.com https://maps.google.com https://maps.googleapis.com https://wa.me https://chat.whatsapp.com; frame-src 'self' https://maps.google.com https://www.google.com;">
+<title>LA Jewish Tonight — V4.5</title>
+<meta name="theme-color" content="#123b36" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="LA Jewish Tonight" />
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://sigivdodtiewgscokdmk.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<meta property="og:title" content="LA Jewish Tonight — The move for young Jewish LA" />
+<meta property="og:description" content="Discover Shabbat dinners, socials, mixers & events for young Jewish LA. See who's going. RSVP in seconds." />
+<meta property="og:image" content="assets/9a3d5d6a644fe61c.webp" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://lajewishtonight.github.io/LiveFeed/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="LA Jewish Tonight" />
+<meta name="twitter:description" content="Discover Jewish events happening around LA." />
+<meta name="twitter:image" content="assets/9a3d5d6a644fe61c.webp" />
+<script src="data/catalog_fallback.js?v=4.5"></script>
+<script src="bootstrap.js?v=4.5"></script>
+<script src="catalog.js?v=4.5"></script>
+<link rel="stylesheet" href="theme.css?v=4.5">
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="notification-popover" id="notificationPopover" role="status" aria-live="polite"></div>
+<div class="onboarding-overlay" id="onboardingOverlay" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle" aria-describedby="onboardingBody" style="display:none!important">
+  <div class="onboarding-modal">
+    <div class="onboarding-eyebrow">Jewish LA · Personalized</div>
+    <h2 class="onboarding-title" id="onboardingTitle">Welcome to LA Jewish Tonight</h2>
+    <div class="onboarding-subtitle">Let’s personalize your Jewish LA feed.</div>
+    <p class="onboarding-body" id="onboardingBody">Enter your name and ZIP code so we can tailor nearby events, community suggestions, and your profile.</p>
+    <form class="onboarding-form" id="onboardingForm" novalidate>
+      <div class="onboarding-field">
+        <label for="onboardingNameInput">Name</label>
+        <input id="onboardingNameInput" name="name" autocomplete="name" placeholder="Your name" required />
+      </div>
+      <div class="onboarding-field">
+        <label for="onboardingZipInput">ZIP code</label>
+        <input id="onboardingZipInput" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="90024" required />
+      </div>
+      <div class="onboarding-error" id="onboardingError" aria-live="polite"></div>
+      <button class="onboarding-submit" type="submit">Enter LA Jewish Tonight</button>
+      <div class="onboarding-note">You can edit this later in your Profile.</div>
+    </form>
+  </div>
+</div>
+<div class="app" id="feedView" data-home-panel="feed" data-testid="view-home">
+  <div class="top" id="appTop" data-testid="app-header">
+    <div class="top-compact-bar">
+      <div class="top-compact-left">
+        <div class="top-compact-brand"><span class="v70-star" aria-hidden="true"><svg viewBox="0 0 32 32" width="82%" height="82%" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"><path d="M16 3L27 22H5ZM16 29L5 10H27Z"/></svg></span> LA&nbsp;<span class="top-compact-accent">Jewish</span>&nbsp;Tonight<sup class="v101-copyright" aria-label="Copyright">©</sup></div>
+        <div class="v71-tagline"></div>
+        <div class="top-compact-live"><span class="live-dot" style="width:5px;height:5px;flex-shrink:0;"></span>Live</div>
+      </div>
+      <div class="top-compact-right">
+        <button class="top-compact-shabbat" id="shabbatToggle" onclick="toggleShabbatMode()" aria-label="Shabbat mode" title="Toggle Shabbat mode"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20h14M8 20V10H5v6h3m8 4V10h3v6h-3M6.5 7Q4 6 7 2q3 4-.5 5Zm11 0Q15 6 18 2q3 4-.5 5Z"/></svg></button>
+        <button class="notif-bell top-compact-notif" onclick="return openConversationsList()" aria-label="Messages" title="Messages" style="position:relative;">
+          <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.5-.7L4 21l1.3-4.4A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8 11.5h.01m4 0h.01m4 0h.01" stroke-width="2.6"/></svg>
+          <div class="notif-dot" id="messagesHeaderDot"></div>
+        </button>
+        <button class="notif-bell top-compact-notif" onclick="return handleNotificationBellClick(event)" aria-label="Notifications" style="position:relative;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <div class="notif-dot" id="notifDot"></div>
+        </button>
+        <button type="button" id="v70Profile" aria-label="Open profile" onclick="showProfileView()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></button>
+      </div>
+    </div>
+    <div id="sky3" aria-hidden="true"><svg viewBox="0 0 400 54" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
+<defs><linearGradient id="haze3" x2="0" y2="1"><stop stop-color="#192345"/><stop offset=".57" stop-color="#925a80"/><stop offset="1" stop-color="#ffb079"/></linearGradient>
+<path id="palm3" d="M0 0Q3-23 0-40Q-7-39-11-30Q-11-38-5-41Q-15-42-19-36Q-16-46-4-44Q-12-50-17-47Q-10-54-1-46Q0-53 7-54L2-46Q12-53 19-46Q9-48 5-43Q18-44 18-34Q14-40 5-40Q12-34 9-28Q7-36 2-39L4 0Z"/></defs>
+<rect width="400" height="54" fill="url(#haze3)"/><circle cx="290" cy="35" r="16" fill="#ffdb9d"/>
+<path fill="#654b72" d="M0 31L38 39 74 28 111 37 136 30 173 42 207 36 250 45 318 35 345 39 400 27V54H0Z"/>
+<g fill="#192345"><path d="M0 32Q45 35 100 48H150V42H162V32H169V45H177V25H185V39H192V22H194V16H197V9H198V16H201V22H203V44H210V31H223V41H228V35H235V46H263Q333 51 400 30V54H0Z"/>
+<use href="#palm3" transform="translate(43 49) scale(.86)"/><use href="#palm3" transform="translate(66 52) scale(.59)"/><use href="#palm3" transform="translate(356 49) scale(.82)"/><use href="#palm3" transform="translate(330 53) scale(.51)"/></g>
+<path stroke="#ffd79a" stroke-dasharray="2 2" d="M194 27h7m-7 4h7m11 5h9m-42-5h4m-4 5h4"/></svg></div><div class="top-search-row">
+      <div class="search" style="flex:1;">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        <input id="searchInput" data-testid="event-search" placeholder="Search events…" aria-label="Search events" />
+      </div>
+      <button class="top-filter-btn" id="filterToggleBtn" data-testid="filter-toggle" onclick="window._toggleFilterPanel()" aria-expanded="false">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+        <span id="filterBtnLabel">Filter</span>
+        <span class="filter-active-dot" id="filterActiveDot"></span>
+      </button>
+    </div>
+    <div class="filter-panel" id="filterPanel" data-testid="filter-panel" aria-hidden="true">
+      <div class="filter-panel-inner">
+        <div id="filterVibeSlotWrap" aria-label="What’s your vibe this week filter"></div>
+      </div>
+    </div>
+    <div style="display:none"><div id="headerGreeting"></div><div class="traction-strip"></div></div>
+  </div>
+<div style="display:none" id="liveTicker"><div class="ticker-dot"></div><div id="tickerText"></div><div id="tickerTime">now</div></div>
+  <div class="install-strip" id="installStrip">
+    <div class="install-strip-icon">📲</div>
+    <div class="install-strip-text">Add to home screen for the full app experience.</div>
+    <button class="install-strip-cta" onclick="triggerInstall()">Add</button>
+    <div class="install-strip-close" onclick="dismissInstall()">×</div>
+  </div>
+  <div id="lajtV3PreviewNotice" role="status">Preview · Bundled events. Sign-in and live network are disabled.</div>
+  <div class="feed-page-tabs" id="feedPageTabs" data-testid="home-subtabs">
+    <button class="feed-page-tab active" id="feedSubFeed" data-testid="home-events-subtab" onclick="setFeedSubTab('feed')"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg> Events</button>
+    <button class="feed-page-tab" id="feedSubAgenda" data-testid="home-network-subtab" data-target="agenda" onclick="setFeedSubTab(this.dataset.target==='feed'?'feed':'agenda')" aria-label="My Network" aria-controls="agendaSection" aria-expanded="false"><svg data-v42-icon="network" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/></svg><svg data-v42-icon="events" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span id="feedSubSwitchLabel">My Network</span></button>
+  </div>
+  <div class="feed-section active" id="feedSection" data-testid="home-events-section" aria-hidden="false">
+<section id="v77Pulse" aria-label="LAJT Live community pulse"><div class="v77-head"><span class="v77-dot"></span><strong>LAJT LIVE</strong><span class="v77-sub">Community Pulse</span><button type="button" class="v77-toggle" aria-pressed="false">Pause</button></div><div class="v77-items"></div></section>
+    <div id="theMoveWrap" style="padding:14px 0 0"></div>
+    <div class="hood-heat-row" id="hoodHeatRow"></div>
+    <div id="fomoStripWrap"></div>
+    <div id="happeningSoonWrap"></div>
+    <div id="featuredTonightWrap" class="featured-tonight-wrap"></div>
+    <div class="section feed-below-featured" style="padding-top:8px">
+      <div id="homeVibeSlotWrap" style="display:none" aria-hidden="true"></div>
+      <div class="hero-card" id="homeHero">
+        <div class="hero-card-glow" aria-hidden="true"></div>
+        <div class="hero-eyebrow">Community feed · Live in Jewish LA</div>
+        <h1 class="hero-title">Your Jewish LA.<br><em>Find your people.</em></h1>
+        <p class="hero-subtitle">A real-time social feed of friends, RSVPs, popular plans, and the events moving through Jewish LA tonight.</p>
+        <div class="hero-stats" id="heroStats" role="group" aria-label="Live event counts">
+          <div class="hero-stat" data-stat="tonight"><span class="hero-stat-num">—</span><span class="hero-stat-label">Tonight</span></div>
+          <div class="hero-stat" data-stat="week"><span class="hero-stat-num">—</span><span class="hero-stat-label">This week</span></div>
+          <div class="hero-stat" data-stat="upcoming"><span class="hero-stat-num">—</span><span class="hero-stat-label">Events</span></div>
+          <div class="hero-stat" data-stat="shabbat"><span class="hero-stat-num">—</span><span class="hero-stat-label">Shabbat</span></div>
+        </div>
+      </div>
+      <span id="statusText" data-testid="events-loading" style="display:none">Loading…</span>
+      <div class="feed" id="feed" data-testid="event-feed"></div>
+    </div>
+  </div>
+  <div class="feed-section" id="agendaSection" data-testid="home-network-section" hidden inert aria-hidden="true">
+    <section class="n33-intro"><div class="v7302-social-banner v4-hero"><div class="v4-orbit" aria-hidden="true"><svg viewBox="0 0 160 160" fill="none"><circle cx="80" cy="80" r="61" stroke="#e7ce98" stroke-opacity=".28"/><circle cx="80" cy="80" r="43" stroke="#e7ce98" stroke-opacity=".22"/><path d="M31 45 119 44 80 126 31 45M31 45 80 80 119 44M80 80V126" stroke="#e7ce98" stroke-opacity=".55"/><g fill="#e7ce98"><circle cx="31" cy="45" r="5"/><circle cx="119" cy="44" r="5"/><circle cx="80" cy="126" r="5"/></g><circle cx="80" cy="80" r="19" fill="#e7ce98"/><path d="M80 69 90 86H70L80 69ZM80 91 70 74H90L80 91Z" stroke="#173c49" stroke-width="1.5"/></svg></div><div class="n33-kicker">LOS ANGELES · THE JEWISH SOCIAL NETWORK</div><h1>Find your people. <em>Make LA yours.</em></h1><p>Discover Jewish events, invite your friends and make plans together.</p><div class="lajt7310-film v97-cinema" hidden inert aria-hidden="true" aria-label="Animated friends gathering for Shabbat in Los Angeles"><div class="v102-stage" role="img" aria-label="Illustrative cinematic Shabbat rooftop dinner with six friends"><canvas id="v102-film" width="960" height="480"></canvas><img id="v102-source" alt="" src="assets/9a3d5d6a644fe61c.webp" hidden><div class="v102-copy"><small id="v102-kicker">LOS ANGELES · FRIDAY NIGHT</small><strong id="v102-title">Find your people.</strong></div><div class="v102-track"><i id="v102-progress"></i></div></div><button type="button" class="lajt7310-pause" aria-label="Pause animation" aria-pressed="false" onclick="const p=this.closest('.lajt7310-film');const paused=p.classList.toggle('is-paused');this.setAttribute('aria-pressed',String(paused));this.setAttribute('aria-label',paused?'Play animation':'Pause animation');this.textContent=paused?'▶':'Ⅱ'">Ⅱ</button></div><div class="v4-hero-foot">Connect with people <span>·</span> Go out together</div></div><div class="v4-section-label"><span>YOUR CIRCLE</span><strong>My Network</strong></div><div id="n59Stats" class="n59-stats" aria-live="polite"></div><div class="n33-actions v7212-network-actions"><button type="button" onclick="document.getElementById('homeNetworkFriendSearchInput').focus()" aria-label="Find Members — On LAJT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.2a4 4 0 0 1 0 7.6M22 21v-2a4 4 0 0 0-3-3.9"/><circle cx="9" cy="7" r="4"/></svg><strong>Find Members</strong><small>On LAJT</small></button><button type="button" onclick="return openConversationsList()" aria-label="Messages — Your chats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg><strong>Messages</strong><small>Your chats</small></button><button type="button" onclick="return inviteViaWhatsAppFromFindFriends(event)" aria-label="Invite Friends — Via WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.5-.3-2.6.7.7-2.6-.3-.5A8 8 0 1 1 12 20Zm4.5-5.8c-.2-.1-1.5-.7-1.7-.8-.3-.1-.4-.1-.6.2l-.8.9c-.1.2-.3.2-.5.1-1.4-.6-2.5-1.6-3.2-2.9-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.4.1-.6l-.8-1.9c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.2.7 3 .6.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.2-.3-.3-.6-.4Z"/></svg><strong>Invite Friends</strong><small>Via WhatsApp</small></button></div></section><div class="home-network-friend-search-shell" id="homeNetworkFriendSearch">
+      <div class="home-network-friend-search-card">
+        <div class="home-network-friend-search-head">
+          <div>
+            <div class="home-network-friend-search-kicker">YOUR COMMUNITY</div>
+            <h2>Discover members</h2>
+          </div>
+          <span>All LA</span>
+        </div>
+        <div class="home-network-friend-search-input">
+          <span aria-hidden="true" class="v96-search-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span>
+          <input id="homeNetworkFriendSearchInput" type="search" placeholder="Search by name or neighborhood" aria-label="Search friends across LA Jewish Tonight" autocomplete="off" />
+        </div>
+        <div class="home-network-friend-search-results" id="homeNetworkFriendSearchResults">
+          <div class="home-network-friend-search-empty">Find familiar faces or make a new connection.</div>
+        </div>
+      </div>
+    </div>
+<section class="p117 love117" data-lajt-v41-hidden="secret-admirer" hidden inert aria-hidden="true"><small>PRIVATE MATCHING</small><h2>Secret Admirer</h2><p>Choose up to three friends. You’ll see a match only if you both choose each other.</p><button data-v="love">♡ Explore Secret Admirer</button></section>
+    <section class="v7307-card" id="example124"><div class="v7307-kicker">YOUR SOCIAL PULSE <span>EXAMPLE FEED</span></div><h2>Happening in your network</h2><p>See what your friends are planning.</p><div class="example124"><i>A<img loading="lazy" alt="" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=220&h=220&fit=crop&crop=face" onerror="this.remove()"></i><div><b>Alex</b> is going to<br><b>Friday Night Shabbat Dinner</b><small>Shabbat · Example RSVP</small></div><span>✓</span></div><div class="example124"><i>M<img loading="lazy" alt="" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=220&h=220&fit=crop&crop=face" onerror="this.remove()"></i><div><b>Maya</b> is interested in<br><b>Chanukah Rooftop Party</b><small>Social · Example interest</small></div><span>♡</span></div><div class="example124"><i>J<img loading="lazy" alt="" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=220&h=220&fit=crop&crop=face" onerror="this.remove()"></i><div><b>Jordan</b> shared plans for<br><b>Young Professionals Mixer</b><small>Community · Example share</small></div><span>→</span></div><button onclick="document.getElementById('homeNetworkFriendSearchInput').focus()">Find friends →</button><small>Example activity · not real members.</small></section>
+<section class="v7307-card" id="v7307Live" hidden><div class="v7307-kicker">● YOUR SOCIAL PULSE</div><h2>Happening in your network</h2><div id="v7307Activity"></div></section><section class="v7307-card" data-lajt-v41-hidden="weekend-social-radar" hidden inert aria-hidden="true"><div class="v7307-kicker">MAKE PLANS TOGETHER</div><h2>◎ Weekend Social Radar</h2><p>Find out where your friends are going this weekend.</p><div id="v7307Radar"></div><button type="button" onclick="setFeedSubTab('feed')">Explore events →</button></section><section class="v7307-card" data-lajt-v41-hidden="social-universe" hidden inert aria-hidden="true"><div class="v7307-kicker">SIX DEGREES OF JEWISH LA</div><h2>Your Jewish Social Universe</h2><p>Every new connection expands your circle.</p><svg viewBox="0 0 340 210" role="img" aria-label="Illustrative Jewish social connection graph"><path d="M170 105 L80 55" stroke="#9cb3ca" stroke-width="1.5"/><path d="M80 55 L55 39" stroke="#b7c8d7"/><circle cx="55" cy="39" r="5" fill="#a7bbd0"/><path d="M80 55 L105 39" stroke="#b7c8d7"/><circle cx="105" cy="39" r="5" fill="#a7bbd0"/><circle cx="80" cy="55" r="17" fill="#e2edf7" stroke="#7295b9"/><circle cx="80" cy="51" r="5" fill="#7295b9"/><path d="M72 64 Q80 52 88 64" fill="#7295b9"/><path d="M170 105 L170 28" stroke="#9cb3ca" stroke-width="1.5"/><path d="M170 28 L145 12" stroke="#b7c8d7"/><circle cx="145" cy="12" r="5" fill="#a7bbd0"/><path d="M170 28 L195 12" stroke="#b7c8d7"/><circle cx="195" cy="12" r="5" fill="#a7bbd0"/><circle cx="170" cy="28" r="17" fill="#e2edf7" stroke="#7295b9"/><circle cx="170" cy="24" r="5" fill="#7295b9"/><path d="M162 37 Q170 25 178 37" fill="#7295b9"/><path d="M170 105 L260 55" stroke="#9cb3ca" stroke-width="1.5"/><path d="M260 55 L235 39" stroke="#b7c8d7"/><circle cx="235" cy="39" r="5" fill="#a7bbd0"/><path d="M260 55 L285 39" stroke="#b7c8d7"/><circle cx="285" cy="39" r="5" fill="#a7bbd0"/><circle cx="260" cy="55" r="17" fill="#e2edf7" stroke="#7295b9"/><circle cx="260" cy="51" r="5" fill="#7295b9"/><path d="M252 64 Q260 52 268 64" fill="#7295b9"/><path d="M170 105 L285 115" stroke="#9cb3ca" stroke-width="1.5"/><path d="M285 115 L260 131" stroke="#b7c8d7"/><circle cx="260" cy="131" r="5" fill="#a7bbd0"/><path d="M285 115 L310 131" stroke="#b7c8d7"/><circle cx="310" cy="131" r="5" fill="#a7bbd0"/><circle cx="285" cy="115" r="17" fill="#e2edf7" stroke="#7295b9"/><circle cx="285" cy="111" r="5" fill="#7295b9"/><path d="M277 124 Q285 112 293 124" fill="#7295b9"/><path d="M170 105 L230 175" stroke="#9cb3ca" stroke-width="1.5"/><path d="M230 175 L205 191" stroke="#b7c8d7"/><circle cx="205" cy="191" r="5" fill="#a7bbd0"/><path d="M230 175 L255 191" stroke="#b7c8d7"/><circle cx="255" cy="191" r="5" fill="#a7bbd0"/><circle cx="230" cy="175" r="17" fill="#e2edf7" stroke="#7295b9"/><circle cx="230" cy="171" r="5" fill="#7295b9"/><path d="M222 184 Q230 172 238 184" fill="#7295b9"/><path d="M170 105 L110 175" stroke="#9cb3ca" stroke-width="1.5"/><path d="M110 175 L85 191" stroke="#b7c8d7"/><circle cx="85" cy="191" r="5" fill="#a7bbd0"/><path d="M110 175 L135 191" stroke="#b7c8d7"/><circle cx="135" cy="191" r="5" fill="#a7bbd0"/><circle cx="110" cy="175" r="17" fill="#e2edf7" stroke="#7295b9"/><circle cx="110" cy="171" r="5" fill="#7295b9"/><path d="M102 184 Q110 172 118 184" fill="#7295b9"/><path d="M170 105 L55 115" stroke="#9cb3ca" stroke-width="1.5"/><path d="M55 115 L30 131" stroke="#b7c8d7"/><circle cx="30" cy="131" r="5" fill="#a7bbd0"/><path d="M55 115 L80 131" stroke="#b7c8d7"/><circle cx="80" cy="131" r="5" fill="#a7bbd0"/><circle cx="55" cy="115" r="17" fill="#e2edf7" stroke="#7295b9"/><circle cx="55" cy="111" r="5" fill="#7295b9"/><path d="M47 124 Q55 112 63 124" fill="#7295b9"/><circle cx="170" cy="105" r="31" fill="#173b48"/><path d="M170 84 183 107H157Z M170 116 157 93H183Z" fill="none" stroke="#e7ce98" stroke-width="1.6"/><text x="170" y="130" text-anchor="middle" fill="white" font-size="9" font-weight="bold">YOU</text></svg><small>Illustrative connection map</small><div class="v7307-metrics"><div><strong id="v7307Friends">0</strong><span>Friends</span></div><div><strong id="v7307Tonight">0</strong><span>Tonight</span></div><div><strong id="v7307Week">0</strong><span>This week</span></div></div></section><section id="v729Invitations" hidden style="margin:14px 0;padding:18px;border:1px solid #deded5;border-radius:18px;background:#fffdf8;color:#15334b"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="font:700 22px Georgia,serif;margin:0">WhatsApp Invitations</h2><strong class="v729-count" aria-live="polite"></strong></div><p style="font-size:12px;color:#526477">Invitations appear after another signed-in member opens the link.</p><div class="v729-list" aria-live="polite">Loading…</div><button type="button" class="v729-refresh">Refresh</button></section>
+<details id="v7308More"><summary>More network tools <span>Friends, requests &amp; community</span></summary><div class="agenda-shell" style="padding-bottom:0">
+      <div class="agenda-today-strip" id="agendaTodayStrip"></div>
+      <div class="agenda-sort-row">
+        <div class="agenda-count" id="agendaCount">0 events</div>
+        <button type="button" class="agenda-sort-btn" id="agendaSortBtn" onclick="cycleAgendaSort()">Soonest ↕</button>
+      </div>
+      <div id="agendaList"></div>
+      <div id="facebookInspiredHome" class="fb-home-stack fb-home-bottom" aria-live="polite"></div>
+    </div></details>
+  </div>
+</div>
+<div class="app hidden orgs-view" id="organizationsView" data-testid="view-organizations">
+  <div class="orgs-top">
+    <div class="orgs-head-row">
+      <div>
+        <div class="orgs-eyebrow">JEWISH LA · ORGANIZATIONS</div>
+        <h1 class="orgs-title">Organizations</h1>
+        <div class="orgs-sub">Follow orgs. Never miss their events.</div>
+      </div>
+      <button class="orgs-bell" onclick="return handleNotificationBellClick(event)" aria-label="Notifications">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </button>
+    </div>
+    <div class="orgs-search">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--muted)" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="organizationsSearchInput" placeholder="Search organizations, causes, vibes..." aria-label="Search organizations" />
+    </div>
+    <div class="orgs-chips" aria-label="Organization filters">
+      <button class="orgs-chip active" type="button" data-org-filter="all">All</button>
+      <button class="orgs-chip" type="button" data-org-filter="subscribed">Subscribed</button>
+      <button class="orgs-chip" type="button" data-org-filter="young-professionals">Young Professionals</button>
+      <button class="orgs-chip" type="button" data-org-filter="shabbat">Shabbat</button>
+      <button class="orgs-chip" type="button" data-org-filter="learning">Learning</button>
+      <button class="orgs-chip" type="button" data-org-filter="social">Social</button>
+      <button class="orgs-chip" type="button" data-org-filter="westside">Westside</button>
+    </div>
+  </div>
+  <div class="orgs-stats-bar">
+    <div class="orgs-stat-item">
+      <span class="orgs-stat-n" id="orgsTotalOrgs">—</span>
+      <span class="orgs-stat-l">Organizations</span>
+    </div>
+    <div class="orgs-stat-sep"></div>
+    <div class="orgs-stat-item">
+      <span class="orgs-stat-n" id="orgsFollowedCount">0</span>
+      <span class="orgs-stat-l">Following</span>
+    </div>
+    <div class="orgs-stat-sep"></div>
+    <div class="orgs-stat-item">
+      <span class="orgs-stat-n" id="orgsTotalEvents">—</span>
+      <span class="orgs-stat-l">Events this week</span>
+    </div>
+  </div>
+  <div class="orgs-shell">
+    <section class="orgs-section" aria-labelledby="popularOrganizationsTitle">
+      <div class="orgs-section-title">
+        <h2 id="popularOrganizationsTitle">Discover</h2>
+        <button class="orgs-section-link" type="button" onclick="focusPopularOrganizations()">See all</button>
+      </div>
+      <div class="orgs-popular-scroll" id="popularOrganizationsList" tabindex="0" aria-label="Popular organizations"></div>
+    </section>
+    <section class="orgs-section" aria-labelledby="featuredOrganizationTitle" style="margin-bottom:20px">
+      <div class="orgs-section-title"><h2 id="featuredOrganizationTitle">Spotlight</h2></div>
+      <div id="featuredOrganizationCard"></div>
+    </section>
+    <section class="orgs-section" aria-labelledby="upcomingFromOrgsTitle">
+      <div class="orgs-section-title">
+        <h2 id="upcomingFromOrgsTitle">From your orgs</h2>
+        <button class="orgs-section-link" type="button" onclick="focusUpcomingOrganizations()">View all</button>
+      </div>
+      <div class="orgs-card orgs-upcoming-list" id="orgUpcomingList" tabindex="0"></div>
+    </section>
+  </div>
+</div>
+<div class="app hidden" id="profileView" data-testid="view-profile">
+  <div class="top">
+    <div class="eyebrow">Your Profile</div>
+    <h1 id="profileHeadline">Create your profile</h1>
+    <div class="sub">Sign in with Google to securely save your profile, RSVPs, and connections across devices.</div>
+  </div>
+  <div class="profile-shell profile-upgrade-shell">
+    <div class="profile-card profile-upgraded">
+      <div class="profile-cover">
+        <div class="profile-cover-tools"><div class="profile-camera-btn" aria-hidden="true">📷</div></div>
+        <div class="profile-cover-label">LAJT Identity</div>
+        <div class="profile-cover-title">Your community, connected.</div>
+        <div class="profile-avatar-stack">
+          <div class="big-avatar" id="bigAvatar">LA</div>
+          <div class="profile-avatar-camera" aria-hidden="true">📷</div>
+        </div>
+      </div>
+      <div class="profile-body profile-body-upgraded">
+        <div class="profile-heading-row">
+          <div style="min-width:0;">
+            <h2 class="profile-title" id="profileNameTitle">Welcome</h2>
+            <div class="profile-sub" id="profileSub">Create a simple profile so you can RSVP, like events, and appear in attendee circles.</div>
+          </div>
+          <div class="profile-pill" id="profileStatePill">Google sign-in required</div>
+        </div>
+        <div class="profile-detail-list" id="profileIdentityDetails"></div>
+        <div class="profile-form-wrap" id="profileFormWrap">
+          <div class="form-grid">
+            <div class="field">
+              <label for="nameInput">Display name <span style="color:#e05c3a;font-weight:900;" aria-label="required">*</span></label>
+              <input id="nameInput" placeholder="Andrew Lewis" required aria-required="true" />
+            </div>
+            <div class="field">
+              <label for="neighborhoodInput">Neighborhood / Area</label>
+              <input id="neighborhoodInput" placeholder="Westwood, Pico-Robertson, Venice" />
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="cityInput">City</label>
+                <input id="cityInput" placeholder="Los Angeles" />
+              </div>
+              <div class="field">
+                <label for="shulInput">Shul / Community</label>
+                <input id="shulInput" placeholder="Sinai, YJP, Village, Base LA" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="orgSubscriptionsLaunchBtn">Organization subscriptions</label>
+              <div class="profile-org-picker">
+                <button type="button" class="secondary-btn" id="orgSubscriptionsLaunchBtn" onclick="return openOrganizationManager('add')">Choose organizations</button>
+                <div class="profile-org-picker-status" id="orgSubscriptionsStatus">Choose organizations to personalize your Profile and updates.</div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="photoInput">Upload profile photo</label>
+              <input id="photoInput" type="file" accept="image/*" />
+            </div>
+            <div class="field">
+              <label for="bioInput">Bio (optional)</label>
+              <textarea id="bioInput" placeholder="Community builder, love Shabbat dinners, beach hangs, and meeting new people."></textarea>
+            </div>
+          </div>
+          <div style="margin-top:14px;">
+            <button type="button" class="google-auth-btn" id="googleProfileBtn">
+  <svg class="google-g-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+  </svg>
+  Continue with Google
+</button>
+          </div>
+          <div class="row-2" style="margin-top:14px;">
+            <button type="button" class="primary-btn" id="saveProfileBtn">Save profile</button>
+            <button type="button" class="secondary-btn" id="clearProfileBtn">Reset form</button>
+          </div>
+          <div class="profile-preview">
+            <div class="small-note">
+              Google sign-in securely carries your profile, RSVPs, and connections across devices. You’ll receive a welcome email after signup.
+            </div>
+          </div>
+        </div>
+        <div class="profile-dashboard hidden" id="profileDashboard">
+          <div style="display:flex;justify-content:flex-end;margin-bottom:6px;">
+            <button type="button" class="profile-edit-btn" id="editProfileBtn">✏️ Edit Profile</button>
+          </div>
+          <div class="profile-sub" id="profileBioBlock" style="margin-bottom:8px;"></div>
+          <div class="profile-dashboard-card" id="profileIdentityCard"></div>
+          <div id="profileFriendsCircleCard"></div>
+          <section id="profileOrganizationSubscriptions" class="profile-org-subscriptions" aria-labelledby="profileOrganizationsTitle"><div class="profile-org-skeleton" aria-label="Loading organizations"><span></span><span></span><span></span></div></section>
+          <div class="connections-card" onclick="return openConversationsList()" style="cursor:pointer;">
+            <div class="connections-title" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <span>💬 Messages</span>
+              <span style="background:#edf2f7;color:#173b59;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:800;">Open inbox ›</span>
+            </div>
+            <p class="connections-sub">Chat with people you’ve met through events.</p>
+          </div>
+                    <div id="profilePendingRequestsCard"></div>
+          <div id="profileEventbriteCard" aria-live="polite"></div>
+          <div class="dashboard-section">
+            <div class="dashboard-header">
+              <h3>Your Activity</h3>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-card"><div class="stat-icon">🗓️</div><div class="stat-label">RSVPs</div><div class="stat-value" id="statRsvps">0</div></div>
+              <div class="stat-card"><div class="stat-icon">💜</div><div class="stat-label">Likes</div><div class="stat-value" id="statLikes">0</div></div>
+              <div class="stat-card"><div class="stat-icon">💬</div><div class="stat-label">Comments</div><div class="stat-value" id="statComments">0</div></div>
+              <div class="stat-card"><div class="stat-icon">🔥</div><div class="stat-label">Streak</div><div class="stat-value" id="statStreak">0</div></div>
+            </div>
+          </div>
+          <div class="dashboard-section">
+            <div class="dashboard-header">
+              <h3>Your upcoming events</h3>
+            </div>
+            <div class="profile-list" id="profileUpcomingList"></div>
+          </div>
+          <div class="dashboard-section">
+            <div class="dashboard-header">
+              <h3>Saved events</h3>
+            </div>
+            <div class="profile-list" id="profileSavedList"></div>
+          </div>
+          <div class="dashboard-section">
+            <div class="dashboard-header">
+              <h3 id="recommendedNearTitle">Recommended near you</h3>
+              <a href="#" class="dashboard-link" onclick="showTonightView(); return false;">View all ›</a>
+            </div>
+            <div class="profile-list" id="profileRecommendedList"></div>
+          </div>
+          <div class="connections-card">
+            <div class="connections-title">🔥 Community connections</div>
+            <p class="connections-sub">See who’s attending the same events this week.</p>
+            <div id="profileFriendDiscovery" style="margin-top:10px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="app hidden" id="tonightView" data-testid="view-tonight">
+  <div class="top">
+    <div class="eyebrow">Tonight</div>
+    <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+      <a href="#" onclick="return shareTonightWithFriends(event)" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;text-decoration:none;font-weight:900;font-size:13px;padding:11px 14px;border-radius:999px;box-shadow:0 10px 22px rgba(37,211,102,.22);">Share with Friends</a>
+    </div>
+    <h1>Tonight for You</h1>
+    <div class="sub">What’s happening tonight, plus smart picks for your week based on your neighborhood.</div>
+  </div>
+  <div class="tonight-shell">
+    <div class="tonight-section">
+      <h2 class="tonight-title">Tonight’s events</h2>
+      <p class="tonight-sub">Events happening tonight or next up soonest.</p>
+      <div class="tonight-list" id="tonightList" data-testid="tonight-list"></div>
+    </div>
+    <div class="tonight-section">
+      <h2 class="tonight-title">Recommended this week</h2>
+      <p class="tonight-sub" id="recommendedSub">Personalized using your saved neighborhood.</p>
+      <div class="tonight-list" id="recommendedList"></div>
+    </div>
+  </div>
+</div>
+<div class="app hidden" id="newsView">
+  <div class="top">
+    <div class="eyebrow">News</div>
+    <h1>Network status feed</h1>
+    <div class="sub">Share what you're up to tonight and see what others in your network are planning.</div>
+  </div>
+  <div class="section">
+    <div class="news-shell">
+      <div class="news-card">
+        <h2 class="news-title">Post a status</h2>
+        <p class="news-sub">Share a quick thought, where you’re headed tonight, or what kind of plans you’re looking for.</p>
+        <div class="status-composer">
+          <div class="status-row">
+            <div class="status-avatar" id="newsComposerAvatar">JT</div>
+            <div style="flex:1;min-width:0;">
+              <textarea id="newsStatusInput" class="status-input" maxlength="280" placeholder="Jewish LA<br>tonight Looking for a rooftop crowd, chill Shabbat dinner, post-work happy hour, study buddy, beach hang…"></textarea>
+              <div class="status-toolbar">
+                <div class="status-hint" id="newsStatusHint">280 characters max</div>
+                <button class="status-post-btn" id="postNewsStatusBtn">Post status</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="news-card">
+        <h2 class="news-title">Recent statuses</h2>
+        <p class="news-sub">Community statuses from your network.</p>
+        <div class="news-list" id="newsFeedList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="app hidden" id="networkView" data-testid="view-network">
+  <div class="top">
+    <a href="https://wa.me/?text=Join%20me%20on%20Jewish%20Tonight%20Social%20Network%20to%20see%20who%E2%80%99s%20going%20out%20tonight%20https%3A%2F%2Flajandrew.github.io%2FLiveFeed%2F" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;margin-top:10px;background:#25D366;color:#fff;text-decoration:none;border-radius:14px;padding:11px 15px;font-size:14px;font-weight:900;">Share on WhatsApp</a>
+    <h1>Your community graph</h1>
+    <div class="sub">See what friends are RSVPing to, commenting on, and talking about across the network.</div>
+  </div>
+  <div class="network-shell">
+    <div class="network-card" onclick="return openConversationsList()" style="cursor:pointer;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <h2 class="network-title" style="margin:0;">💬 Messages</h2>
+        <span style="background:#edf2f7;color:#173b59;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:800;">Open inbox →</span>
+      </div>
+      <p class="network-sub" style="margin-top:6px;">Chat with people you’ve met through events.</p>
+    </div>
+    <div class="network-card">
+      <h2 class="network-title">Friends active tonight</h2>
+      <p class="network-sub">See who in your network is active and attending events tonight.</p>
+      <div id="networkHighlight"></div>
+      <div class="network-list" id="networkList" data-testid="network-list"></div>
+    </div>
+    <div class="network-card">
+      <h2 class="network-title">What your circle is talking about</h2>
+      <p class="network-sub">Comments and interactions from people in your circle.</p>
+      <div class="network-list" id="networkComments"></div>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" id="conversationsListOverlay" onclick="closeConversationsList(event)">
+  <div class="modal-sheet" id="conversationsListSheet" onclick="event.stopPropagation()">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;">
+      <div class="eyebrow" style="margin:0">Messages</div>
+      <button class="modal-close" onclick="closeConversationsList()" aria-label="Close messages">Close</button>
+    </div>
+    <div id="conversationsListBody"></div>
+  </div>
+</div>
+<div class="modal-overlay" id="chatThreadOverlay" onclick="closeChatThread(event)">
+  <div class="modal-sheet chat-thread-sheet" onclick="event.stopPropagation()">
+    <div class="chat-thread-header">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+        <span id="chatThreadPeerAvatar"></span>
+        <div class="chat-thread-peer-name" id="chatThreadPeerName">Friend</div>
+      </div>
+      <button class="modal-close" onclick="closeChatThread()" aria-label="Close conversation">Close</button>
+    </div>
+    <div class="chat-thread-messages" id="chatThreadMessages"></div>
+    <div class="chat-thread-input-row">
+      <textarea id="chatThreadInput" class="chat-thread-input" placeholder="Write a message…" rows="1" onkeydown="handleChatInputKeydown(event)"></textarea>
+      <button class="chat-thread-send" onclick="submitChatMessage()" aria-label="Send message">➤</button>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" id="eventModalOverlay" data-testid="event-modal" onclick="closeEventModal(event)">
+  <div class="modal-sheet" id="eventModalSheet" data-testid="event-modal-sheet" onclick="event.stopPropagation()">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;">
+      <div class="eyebrow" style="margin:0">Event Details</div>
+      <button class="modal-close" data-testid="event-modal-close" onclick="closeEventModal()" aria-label="Close event details">Close</button>
+    </div>
+    <div id="eventModalContent" data-testid="event-modal-content"></div>
+  </div>
+</div>
+<div class="gate-pop" id="gatePop">
+  <h3>Sign in to save your plans</h3>
+  <p>Continue with Google so your profile, saved plans, and connections work across devices.</p>
+  <div class="row">
+    <button class="secondary-btn" onclick="hideGatePop()">Not now</button>
+    <button class="primary-btn" onclick="goToProfileFromGate()">Go to sign in</button>
+  </div>
+</div>
+<div class="app hidden" id="mapView" style="display:flex;flex-direction:column;padding-bottom:0">
+  <div class="map-top">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div class="eyebrow">Map view</div>
+      <span id="mapEventCount" style="font-size:11px;font-weight:800;color:var(--muted)"></span>
+    </div>
+    <h1 style="font-size:24px;margin-bottom:0">Events near you</h1>
+  </div>
+  <div class="map-view-wrap">
+    <div class="map-loading" id="mapLoading">Loading map…</div>
+    <div id="leafletMap"></div>
+    <div style="height:calc(58px + env(safe-area-inset-bottom));pointer-events:none;flex-shrink:0"></div>
+  </div>
+</div>
+<div class="invite-overlay" id="inviteOverlay" onclick="handleInviteOverlayClick(event)">
+  <div class="invite-sheet" id="inviteSheet">
+    <h3>Added to your Profile</h3>
+    <p class="inv-sub">Don’t forget to register with the organizer using the actual event link.</p>
+    <div class="invite-card">
+      <div class="ic-name" id="inviteCardName">Saved to your profile</div>
+      <div class="ic-event" id="inviteCardEvent">Event added</div>
+      <div class="ic-cta">Registration still required</div>
+    </div>
+    <button class="invite-wa-btn" id="inviteWaBtn">Open Event Link</button>
+    <button class="invite-skip-btn" onclick="closeInviteModal()">Done</button>
+  </div>
+</div>
+<div class="app hidden" id="plannerView">
+  <div class="top">
+    <div class="eyebrow">My Events</div>
+    <h1>Your event homebase</h1>
+    <div class="sub">Your RSVPs, saves, and a personal AI organizer.</div>
+  </div>
+  <div class="planner-shell">
+    <div>
+      <div class="planner-hero">
+        <h2>✨ AI Event Assistant</h2>
+        <p>Ask me anything about what's on, what to go to, or how to plan your week.</p>
+      </div>
+      <div class="ai-chat-box">
+        <div class="ai-chat-messages" id="aiChatMessages">
+          <div class="ai-msg assistant">Hi! I know all the events loaded in the feed. Ask me what's good this Friday, events near a neighborhood, or what's best for a 20s/30s crowd 🎉</div>
+        </div>
+        <div class="ai-quick-chips" id="aiQuickChips">
+          <button class="ai-chip" onclick="sendAiQuick(this.textContent)">What's good this Friday?</button>
+          <button class="ai-chip" onclick="sendAiQuick(this.textContent)">Best events for 20s/30s</button>
+          <button class="ai-chip" onclick="sendAiQuick(this.textContent)">Free events this week</button>
+          <button class="ai-chip" onclick="sendAiQuick(this.textContent)">Events on the Westside</button>
+        </div>
+        <div class="ai-input-row">
+          <textarea class="ai-input" id="aiInputBox" placeholder="Ask about events, neighborhoods, or planning…" rows="1" onkeydown="aiInputKeydown(event)"></textarea>
+          <button class="ai-send-btn" onclick="sendAiMessage()">Send ↗</button>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="planner-section-title">Upcoming RSVPs <span class="count-badge" id="plannerRsvpCount">0</span></div>
+      <div id="plannerRsvpList"></div>
+    </div>
+    <div>
+      <div class="planner-section-title">Saved events <span class="count-badge" id="plannerSavedCount">0</span></div>
+      <div id="plannerSavedList"></div>
+    </div>
+    <div>
+      <div class="planner-section-title">Recommended for you</div>
+      <div id="plannerRecommendedList"></div>
+    </div>
+  </div>
+</div>
+<div class="send-friend-overlay" id="sendFriendOverlay" onclick="handleSendFriendOverlayClick(event)">
+  <div class="send-friend-sheet">
+    <h3>Send event to a friend</h3>
+    <p class="send-friend-event-name" id="sendFriendEventName">Event details</p>
+    <div class="friend-send-list" id="friendSendList"></div>
+    <div class="socialbar" id="sendFriendInviteActions" style="padding:10px 0 0;">
+      <button class="share-btn" onclick="return inviteEventViaWhatsApp()">Invite Friends via WhatsApp</button>
+      <button class="like-btn" onclick="return copyEventInviteLink()">Copy invite link</button>
+    </div>
+  </div>
+</div>
+<div class="app hidden hubs-view" id="hubsView">
+  <div class="hubs-hero">
+    <div class="hubs-hero-bg" aria-hidden="true"></div>
+    <div class="hubs-hero-content">
+      <div class="hubs-hero-top">
+        <div>
+          <div class="hubs-title-row">
+            <h1 class="hubs-title" id="hubsTitle">Westwood</h1>
+            <div class="hubs-spark" aria-hidden="true">✨</div>
+          </div>
+          <div class="hubs-sub" id="hubsSubtitle">ZIP 90024 · UCLA Area</div>
+        </div>
+        <button class="hubs-bell" type="button" onclick="return handleNotificationBellClick(event)" aria-label="Notifications">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="hubs-bell-badge" id="hubsBellBadge">3</span>
+        </button>
+      </div>
+      <div class="hubs-stats">
+        <div class="hubs-stat"><span class="hubs-stat-icon">👥</span><span id="hubsMemberCount">142 members</span></div>
+        <div class="hubs-stat"><span class="hubs-online"></span><span id="hubsOnlineCount">12 online now</span></div>
+      </div>
+      <div class="hubs-face-invite">
+        <div class="hubs-facepile" id="hubsHeroFaces"></div>
+        <button class="hubs-invite-btn" type="button" onclick="return addFriendViaWhatsapp(event)">＋ Invite</button>
+      </div>
+    </div>
+  </div>
+  <div class="hubs-subtabs" id="hubsSubtabs" role="tablist" aria-label="Hub sections">
+    <button class="hubs-tab active" type="button" data-hub-tab="people" onclick="setHubSubTab('people')">People</button>
+    <button class="hubs-tab" type="button" data-hub-tab="going" onclick="setHubSubTab('going')">Going</button>
+    <button class="hubs-tab" type="button" data-hub-tab="activity" onclick="setHubSubTab('activity')">Activity</button>
+    <button class="hubs-tab" type="button" data-hub-tab="events" onclick="setHubSubTab('events')">Events</button>
+    <button class="hubs-tab" type="button" data-hub-tab="about" onclick="setHubSubTab('about')">About</button>
+  </div>
+  <div class="hubs-main" id="hubsMain"></div>
+</div>
+<div class="app hidden" id="planView" data-testid="view-agenda">
+  <div class="a44-header"><h1>Calendars</h1><div class="a44-switch" role="group" aria-label="Calendar type"><button type="button" aria-pressed="true" onclick="lajtCalendarMode44('personal')">My Agenda</button><button type="button" aria-pressed="false" onclick="lajtCalendarMode44('community')">Community Calendar</button></div></div>
+  <div id="a44Personal">
+  <div class="plan-top" id="planTop">
+    <div id="planCalNav" class="plan-cal-nav">
+      <div class="plan-cal-nav-row">
+        <button type="button" class="cal-arrow" id="calPrev" aria-label="Previous">‹</button>
+        <div class="cal-month-label" id="calMonthLabel">April 2026</div>
+        <button type="button" class="cal-today-btn" id="calTodayBtn">Today</button>
+        <button type="button" class="cal-arrow" id="calNext" aria-label="Next">›</button>
+      </div>
+    </div>
+    <div id="planAgendaFilters" class="plan-agenda-filters hidden">
+      <div class="agenda-filter-row" id="agendaFilterRow">
+        <button type="button" class="agenda-chip active" data-filter="all" onclick="setAgendaFilter('all')">All</button>
+        <button type="button" class="agenda-chip" data-filter="going" onclick="setAgendaFilter('going')">Going ✓</button>
+        <button type="button" class="agenda-chip" data-filter="saved" onclick="setAgendaFilter('saved')">Saved</button>
+        <button type="button" class="agenda-chip" data-filter="liked" onclick="setAgendaFilter('liked')">Liked</button>
+        <button type="button" class="agenda-chip" data-filter="upcoming" onclick="setAgendaFilter('upcoming')">This week</button>
+      </div>
+    </div>
+    <div class="plan-view-toggle">
+      <button type="button" class="plan-view-btn active" id="planBtnMonth" onclick="setPlanView('month')">Month</button>
+      <button type="button" class="plan-view-btn" id="planBtnWeek" onclick="setPlanView('week')">Week</button>
+    </div>
+  </div>
+  <section class="agenda-intro-card" id="agendaIntroCard" aria-labelledby="agendaIntroTitle">
+    <div class="agenda-intro-eyebrow">YOUR PERSONAL PLANS</div>
+    <h1 class="agenda-intro-title" id="agendaIntroTitle">My Agenda</h1>
+    <p class="agenda-intro-copy">Only events you have marked <strong>Going</strong> or <strong>Liked</strong> appear here.</p>
+    <div class="agenda-status-legend" aria-label="Agenda calendar color key">
+      <span class="agenda-legend-item going"><span class="agenda-legend-swatch"></span>Going</span>
+      <span class="agenda-legend-item liked"><span class="agenda-legend-swatch"></span>Liked</span>
+      <span class="agenda-legend-item both"><span class="agenda-legend-swatch"></span>Both</span>
+    </div>
+  </section>
+  <div id="planBody" data-testid="agenda-body"></div></div><section id="a44Community" hidden><div class="a44-intro"><h2>Community Calendar</h2><p>All Jewish events across LA. Choose a date to explore events and make plans.</p></div>      <div class="event-calendar-module month-calendar-module" id="eventCalendarModule" aria-label="Monthly event calendar">
+        <div class="event-calendar-head month-calendar-head">
+          <div>
+            <div class="event-calendar-kicker">Plan ahead · Explore by date</div>
+            <h2 class="event-calendar-title" id="eventCalendarMonthTitle">Monthly Calendar</h2>
+          </div>
+          <div class="month-calendar-head-actions">
+            <div class="event-calendar-count" aria-live="polite">
+              <span class="event-calendar-count-num" id="eventCalendarTotal">—</span>
+              <span class="event-calendar-count-label">events</span>
+            </div>
+            <div class="month-calendar-nav" aria-label="Change month">
+              <button type="button" id="monthCalendarPrev" onclick="return window.lajtChangeCalendarMonth(-1)" aria-label="Previous month">‹</button>
+              <button type="button" id="monthCalendarNext" onclick="return window.lajtChangeCalendarMonth(1)" aria-label="Next month">›</button>
+            </div>
+          </div>
+        </div>
+        <div class="month-calendar-weekdays" aria-hidden="true">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+        <div class="month-calendar-grid" id="communityDayBrowser" aria-label="Choose a date to preview events"></div>
+        <div class="event-calendar-selected" id="eventCalendarSelectedLabel">
+          <span><strong>Tap an event date</strong> to open its event card below.</span>
+        </div>
+      </div>
+      <div class="month-calendar-event-drop" id="monthCalendarEventDrop" aria-live="polite"></div></section>
+</div>
+<div class="cal-day-sheet-overlay" id="calDayOverlay" onclick="handleCalDayOverlayClick(event)">
+  <div class="cal-day-sheet">
+    <div class="cal-day-sheet-header">
+      <div class="cal-day-sheet-title" id="calDaySheetTitle">Events</div>
+      <button type="button" class="cal-day-sheet-close" onclick="closeCalDaySheet()">Close</button>
+    </div>
+    <div class="cal-day-events-list" id="calDayEventsList"></div>
+  </div>
+</div>
+<div class="sms-modal-backdrop" id="smsModalBackdrop" onclick="if(event.target===this) closeSmsModal()" aria-hidden="true">
+  <div class="sms-modal" role="dialog" aria-modal="true" aria-labelledby="smsModalTitle">
+    <div class="sms-modal-head">
+      <div>
+        <h2 class="sms-modal-title" id="smsModalTitle">Text this event</h2>
+        <div class="meta">Send a reminder or invite a friend by SMS.</div>
+      </div>
+      <button class="sms-modal-close" type="button" onclick="closeSmsModal()" aria-label="Close SMS modal">×</button>
+    </div>
+    <div class="sms-preview" id="smsEventPreview">Choose an event to text.</div>
+    <div class="sms-form-row">
+      <label for="smsUserPhone">Your phone</label>
+      <input id="smsUserPhone" type="tel" inputmode="tel" placeholder="(310) 555-0199" autocomplete="tel">
+    </div>
+    <div class="sms-form-row">
+      <label for="smsFriendPhone">Friend phone (optional)</label>
+      <input id="smsFriendPhone" type="tel" inputmode="tel" placeholder="(323) 555-0123" autocomplete="tel">
+    </div>
+    <div class="sms-modal-actions">
+      <button class="primary-btn" type="button" onclick="sendSmsReminder()">Send me reminder</button>
+      <button class="secondary-btn" type="button" onclick="sendSmsInvite()">Invite friend</button>
+    </div>
+    <div class="sms-status" id="smsStatus" role="status" aria-live="polite"></div>
+  </div>
+</div>
+<div class="bottom" data-testid="bottom-navigation">
+  <div class="tabs" role="tablist">
+    <div class="tab active" id="tabNetwork" data-testid="nav-events" role="tab" aria-label="Home" aria-selected="true">
+      <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z"/></svg></div><span>Home</span>
+    </div>
+    <div class="tab" id="tabFeed" data-testid="nav-my-network" role="tab" aria-label="My Network" aria-selected="false">
+      <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/></svg></div>
+      <span>My Network</span>
+    </div>
+    <div class="tab" id="tabTonight" data-testid="nav-tonight" role="tab" aria-label="Tonight" aria-selected="false">
+      <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+      <span>Tonight</span>
+    </div>
+    <div class="tab" id="tabPlan" data-testid="nav-agenda" role="tab" aria-label="Agenda" aria-selected="false">
+      <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+      <span>Agenda</span>
+    </div>
+    <div class="tab" id="tabProfile" data-testid="nav-profile" role="tab" aria-label="Profile" aria-selected="false">
+      <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <span>Profile</span>
+    </div>
+  </div>
+</div>
+<script src="app.js?v=4.5"></script>
+<div class="pom-overlay" id="organizationManagerOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="organizationManagerTitle">
+ <div class="pom-sheet"><header class="pom-header"><button type="button" class="pom-close" aria-label="Close organizations" title="Close" onclick="closeOrganizationManager()">×</button><div class="pom-heading"><h2 id="organizationManagerTitle">Organizations</h2><p id="organizationManagerSubtitle">Follow communities to personalize your LA Jewish life.</p></div><span class="pom-follow-count" id="organizationManagerCount">0 following</span></header><div class="pom-tools" id="organizationManagerTools"><label class="pom-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input id="organizationManagerSearch" type="search" placeholder="Search organizations" autocomplete="off" aria-label="Search organizations"><button class="pom-clear" id="organizationManagerClear" type="button" aria-label="Clear search" hidden>×</button></label><div class="pom-chips" id="organizationManagerChips" aria-label="Filter organizations"></div></div><div class="pom-content" id="organizationManagerContent" aria-live="polite"></div><div class="pod-backdrop" id="organizationDetails" hidden></div></div>
+</div>
+<script src="community.js?v=4.5"></script>
+<dialog id="sa85dialog" aria-labelledby="sa85title"><div class="sa85inner"><button type="button" class="sa85close" aria-label="Close">✕</button><div id="sa85content"></div></div></dialog>
+<script src="home.js?v=4.5"></script>
+</body>
+</html>
